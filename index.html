@@ -111,7 +111,7 @@ body.in-battle #btnDex,body.in-battle #btnTeacher{opacity:.4;pointer-events:none
 #mapCanvas{position:absolute;left:0;top:0;width:1280px;height:640px}
 #ents{position:absolute;inset:0}
 #weather{position:absolute;inset:0;pointer-events:none;z-index:2000;overflow:hidden}
-.player{position:absolute;left:0;top:0;width:48px;height:64px;pointer-events:none}
+.player{position:absolute;left:0;top:0;width:48px;height:70px;pointer-events:none}
 .tapmark{position:absolute;width:32px;height:32px;border:4px dashed #fff;border-radius:6px;pointer-events:none;animation:tapm .6s ease-out forwards;z-index:5}
 @keyframes tapm{from{opacity:1;transform:scale(1.4)}to{opacity:0;transform:scale(.8)}}
 
@@ -181,7 +181,7 @@ body.hc .wild.t-C img{filter:brightness(0) drop-shadow(1px 0 0 #fff) drop-shadow
 #playerPlat{left:8px;top:356px;width:250px;height:64px}
 #enemyImg{position:absolute;left:246px;top:28px;width:240px;height:240px;transform-origin:50% 100%;transition:filter .9s}
 #enemyImg.sil{filter:brightness(0)}
-#trainerBack{position:absolute;left:92px;top:298px;width:72px;height:96px}
+#trainerBack{position:absolute;left:88px;top:286px;width:80px;height:110px}
 .enemy-box{position:absolute;left:12px;top:12px;width:300px;padding:8px 14px;z-index:5;
   background:linear-gradient(#fbfbf2,#e2e2d2);color:#283038;border:4px solid #3a4450;border-radius:6px 26px 6px 6px;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
 .eb-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -386,7 +386,7 @@ body.tts-off #mapHint,body.tts-off #bDialog{padding-right:22px}
         <div id="enemyPlat" class="plat grass"></div>
         <img id="enemyImg" class="sil" alt="">
         <div id="playerPlat" class="plat grass"></div>
-        <canvas id="trainerBack" width="72" height="96"></canvas>
+        <canvas id="trainerBack" width="80" height="110"></canvas>
         <canvas id="ballFx" class="hidden" width="48" height="48"></canvas>
         <div id="starFx"></div>
       </div>
@@ -574,7 +574,7 @@ const K_SET = 'pkw_settings_v1', K_SEEN = 'pkw_seen_v1', K_PROG = 'pkw_progress_
 const DEFAULT_WORDS = ['사과', '나무', '엄마', '아빠', '친구', '학교', '가방', '우유', '바나나', '고마워요', '사랑해요', '안녕하세요'];
 const DEFAULTS = {
   ttsMode: 'auto', ttsRate: 0.9, bgm: true, sfx: true, volume: 0.7, muted: false,
-  pen: 1, guide: 'dashed', contrast: false,
+  pen: 1, guide: 'dashed', contrast: false, hero: 'red',
   reduceMotion: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches),
   wordMode: 'pokemon', words: DEFAULT_WORDS.slice(), timeMul: 1, accEase: 0, autoThrow: false,
 };
@@ -850,23 +850,46 @@ function pixCanvas(rows, pal, scale = 1){
   rows.forEach((r, j) => { for (let i = 0; i < w; i++) { const ch = r[i]; if (ch === '.' || !pal[ch]) continue; x.fillStyle = pal[ch]; x.fillRect(i * scale, j * scale, scale, scale); } });
   return c;
 }
-const PL_PAL = { k: '#1a1a24', y: '#f6c836', Y: '#c8921a', s: '#f8d4ac', h: '#6a3c1c', e: '#1a1a24', b: '#3070d8', w: '#ffffff', g: '#3aa060', p: '#3a3a62', r: '#d83a3a' };
-const HEAD = ['...kkkkkk...', '..kyyyyyyk..', '.kyyyyyyyyk.', '.kYYYYYYYYk.'];
-const BODY_DOWN = [...HEAD, '.khsssssshk.', '.ksessssesk.', '.kssssssssk.', '..kssssssk..', '.kbbbwwbbbk.', 'kbbbbwwbbbbk', 'ksbbbwwbbbsk', '.kbbbbbbbbk.', '.kppppppppk.'];
-const BODY_UP = [...HEAD, '.khhhhhhhhk.', '.khhhhhhhhk.', '.kshhhhhhsk.', '..kssssssk..', '.kbggggggbk.', 'kbbggggggbbk', 'ksbggggggbsk', '.kbbbbbbbbk.', '.kppppppppk.'];
-const BODY_SIDE = ['...kkkkkk...', '..kyyyyyyk..', '.kyyyyyyyyk.', '.kYYYYYYYYYk', '.khhhssssk..', '.khhsssesk..', '.khssssssk..', '..kssssk....', '..kgbbbbk...', '.kggbbbbbk..', '.kggbbsbbk..', '..kbbbbbk...', '..kpppppk...'];
-const LEG = {
-  stand: ['.kpppkkpppk.', '.krrk..krrk.', '.kkkk..kkkk.'],
-  a:     ['.kpppkkpppk.', '.krrk..kppk.', '.kkkk..krrk.'],
-  b:     ['.kpppkkpppk.', '.kppk..krrk.', '.krrk..kkkk.'],
-  sStand:['..kppkppk...', '..krrkrrk...', '..kkkkkkk...'],
-  sWalk: ['.kppk.kppk..', 'krrk...krrk.', 'kkkk...kkkk.'],
+/* 플레이어 도트 (16x22, DS 필드 스타일 3/4 시점) */
+const HERO_PALS = {
+  red:   { C: '#e8404a', H: '#ff9a9a', c: '#b02838', b: '#6e1a26', J: '#2aa0a8', L: '#5cd0d4', K: '#17707a' },
+  blue:  { C: '#3a78e0', H: '#9cc4ff', c: '#2850a8', b: '#172e68', J: '#f08a30', L: '#ffb870', K: '#b05a18' },
+  green: { C: '#3aa858', H: '#9ae6ae', c: '#24783c', b: '#14462a', J: '#8a5ad0', L: '#b890f0', K: '#58389a' },
+  pink:  { C: '#f070b0', H: '#ffc0e0', c: '#c04888', b: '#7e2c58', J: '#f0c040', L: '#ffe080', K: '#b08418' },
 };
-const PL_FR = {
-  down: [LEG.stand, LEG.a, LEG.stand, LEG.b].map(l => pixCanvas([...BODY_DOWN, ...l], PL_PAL)),
-  up:   [LEG.stand, LEG.a, LEG.stand, LEG.b].map(l => pixCanvas([...BODY_UP, ...l], PL_PAL)),
-  side: [LEG.sStand, LEG.sWalk, LEG.sStand, LEG.sWalk].map(l => pixCanvas([...BODY_SIDE, ...l], PL_PAL)),
+const HERO_BASE = { k: '#2a2430', h: '#4a3028', j: '#7a5240', s: '#fcd8b0', S: '#dca47a', e: '#2a2430', w: '#ffffff',
+  g: '#b07a40', G: '#7a4c24', p: '#3a4468', P: '#262c4a', o: '#f2f2f6', O: '#b8b8c8' };
+const CAP = ['......kkkk......', '....kkCCCCkk....', '...kCCHHCCCCk...', '..kCCHHCCCCCCk..', '..kCCCCCCCCCCk..', '.kcCCCCCCCCCCck.'];
+const HB_DOWN = [...CAP,
+  '.kbbbbbbbbbbbbk.', '.khhbbbbbbbbhhk.', '.khhsssssssshhk.', '.khssessssesshk.', '.khssessssesshk.', '..kSssssssssSk..',
+  '...kkSssssSkk...', '..kJJLwwwwLJJk..', '.kJLJJwwwwJJLJk.', '.kJKJJJJJJJJKJk.', '.ksKJJJJJJJJKsk.', '..kkppppppppkk..'];
+const HB_UP = [...CAP,
+  '.kccCCCCCCCCcck.', '.kbccccccccccbk.', '.khhhhhhhhhhhhk.', '..khhjhhhhjhhk..', '...kShhhhhhSk...', '..kJkggggggkJk..',
+  '.kJkgGGGGGGgkJk.', '.kLkgggggggGkLk.', '.kJkgggggggGkJk.', '.kKkGGGGGGGGkKk.', '.kskkkkkkkkkksk.', '..kkppppppppkk..'];
+const HB_SIDE = ['.....kkkk.......', '...kkCCCCkk.....', '..kCCHHCCCCk....', '.kCCHCCCCCCCk...', '.kCCCCCCCCCCCk..', '.kcCCCCCCCCCbbk.',
+  '.kccccccccbbbbbk', '.khhhhhsssskkk..', '.khhhhsssesk....', '.khhhSsssesk....', '..khhSssssk.....', '...kkSSsskk.....',
+  '...kgJJJJk......', '..kggLJJJJk.....', '..kggJJJJJk.....', '..kgGJKJJJk.....', '..kGgJsKJJk.....', '...kkppppkk.....'];
+const HL = {
+  stand: ['...kppPkkPppk...', '...kpppkkpppk...', '..koooOkkOoook..', '..kkkkk..kkkkk..'],
+  a:     ['...kppPkkPppk...', '...koooOkpppk...', '...kkkkkkoooOk..', '.........kkkkk..'],
+  sStand:['....kpppk.......', '....kpPpk.......', '....kooooOk.....', '....kkkkkkk.....'],
+  sWalkA:['...kpPkppk......', '..kppk.kppk.....', '.kooOk..kooOk...', '.kkkk...kkkkk...'],
+  sWalkB:['....kppPk.......', '...kppkpk.......', '..kooOkoOk......', '..kkkk.kkkk.....'],
 };
+HL.b = HL.a.map(r => [...r].reverse().join(''));
+function heroRows(dir, fi){
+  if (dir === 'side') return [...HB_SIDE, ...[HL.sStand, HL.sWalkA, HL.sStand, HL.sWalkB][fi]];
+  const legs = [HL.stand, HL.a, HL.stand, HL.b][fi];
+  return [...(dir === 'up' ? HB_UP : HB_DOWN), ...legs];
+}
+/** 선택한 색으로 걷기 프레임 캔버스 생성 (1배율, 화면에서 3배 확대) */
+let PL_FR = null;
+function buildHero(){
+  const pal = Object.assign({}, HERO_BASE, HERO_PALS[S.hero] || HERO_PALS.red);
+  PL_FR = {}; for (const d of ['down', 'up', 'side']) PL_FR[d] = [0, 1, 2, 3].map(f => pixCanvas(heroRows(d, f), pal));
+  const tb = $('#trainerBack'); if (tb) { const c = tb.getContext('2d'); c.clearRect(0, 0, tb.width, tb.height); c.drawImage(pixCanvas(heroRows('up', 0), pal, 5), 0, 0); }
+  P.lastKey = '';
+}
 const BALL_ROWS = ['....kkkk....', '..kkrrrrkk..', '.krrWWrrrrk.', '.krWrrrrrrk.', 'krrrrkkrrrrk', 'kkkkkwwkkkkk', 'kwwwkwwkwwwk', 'kwwwwkkwwwwk', '.kwwwwwwwwk.', '.kwwwwwwwgk.', '..kkwwwwkk..', '....kkkk....'];
 const BALL_PAL = { k: '#1a1a24', r: '#e03838', W: '#ff9a9a', w: '#f4f4f4', g: '#c0c0cc' };
 const BALL_URL = pixCanvas(BALL_ROWS, BALL_PAL, 4).toDataURL();
@@ -1067,7 +1090,7 @@ const World = {
       this.reach[i] = res.dist;
       this.st[i] = { list: [], max: randi(4, 5), next: 0, pending: false };
     }
-    P.el = document.createElement('canvas'); P.el.width = 48; P.el.height = 64; P.el.className = 'player';
+    P.el = document.createElement('canvas'); P.el.width = 48; P.el.height = 70; P.el.className = 'player';
     P.ctx = P.el.getContext('2d');
     $('#world').addEventListener('pointerdown', e => this.onTap(e));
   },
@@ -1164,12 +1187,14 @@ const World = {
   drawPlayer(){
     const key = P.dir + P.fi + P.flip; const c = P.ctx;
     if (key !== P.lastKey) {
-      P.lastKey = key; c.clearRect(0, 0, 48, 64); c.imageSmoothingEnabled = false;
-      const fr = PL_FR[P.dir][P.fi];
-      if (P.flip) { c.save(); c.translate(48, 0); c.scale(-1, 1); c.drawImage(fr, 0, 0, 48, 64); c.restore(); }
-      else c.drawImage(fr, 0, 0, 48, 64);
+      P.lastKey = key; c.clearRect(0, 0, 48, 70); c.imageSmoothingEnabled = false;
+      // 발밑 그림자
+      c.fillStyle = 'rgba(0,0,0,.28)'; c.beginPath(); c.ellipse(24, 64, 17, 5, 0, 0, Math.PI * 2); c.fill();
+      const fr = PL_FR[P.dir][P.fi], bob = P.fi % 2 ? -3 : 0; // 걸을 때 살짝 들썩임
+      if (P.flip) { c.save(); c.translate(48, 0); c.scale(-1, 1); c.drawImage(fr, 0, bob, 48, 66); c.restore(); }
+      else c.drawImage(fr, 0, bob, 48, 66);
     }
-    P.el.style.transform = `translate(${Math.round(P.x - 24)}px,${Math.round(P.y + 10 - 64)}px)`;
+    P.el.style.transform = `translate(${Math.round(P.x - 24)}px,${Math.round(P.y + 14 - 70)}px)`;
     P.el.style.zIndex = 100 + Math.round(P.y + 11);
   },
   update(dt, now){
@@ -1338,7 +1363,6 @@ const Battle = {
   goal: false, praised: false, lastTick: 0, evalT: null, token: 0, core: null, zone: null,
 
   init(){
-    $('#trainerBack').getContext('2d').drawImage(pixCanvas([...BODY_UP, ...LEG.stand], PL_PAL, 6), 0, 0);
     const bc = $('#ballFx').getContext('2d'); bc.imageSmoothingEnabled = false; bc.drawImage(pixCanvas(BALL_ROWS, BALL_PAL, 4), 0, 0);
     $$('.ball-ic').forEach(i => i.src = BALL_URL);
     inkCv.addEventListener('pointerdown', e => this.pDown(e));
@@ -1789,12 +1813,13 @@ function renderHelp(){
     segRow('bgm', '🎵 배경음악', [[true, '켜기'], [false, '끄기']]) +
     segRow('sfx', '🔔 효과음', [[true, '켜기'], [false, '끄기']]) +
     segRow('volume', '🔊 소리 크기', [[0.35, '작게'], [0.7, '보통'], [1, '크게']]) +
+    segRow('hero', '🧢 내 탐험대원 색', [['red', '❤️ 빨강'], ['blue', '💙 파랑'], ['green', '💚 초록'], ['pink', '🩷 분홍']]) +
     segRow('pen', '✏️ 펜 굵기', [[1, '보통'], [1.3, '굵게'], [1.6, '아주 굵게']]) +
     segRow('guide', '🔠 따라 쓰기 글자 모양', [['dashed', '점선 글자'], ['solid', '진한 회색 글자']]) +
     segRow('contrast', '🌓 선명한 화면 (고대비)', [[false, '기본'], [true, '선명하게']]) +
     segRow('reduceMotion', '🌙 번쩍임·움직임 줄이기', [[false, '기본'], [true, '줄이기']]) +
     `<p class="tsec note" style="font-size:20px;color:#bcd;line-height:1.6">💡 읽어주기를 '끄기'로 하면 🔈 버튼도 숨겨져요. '버튼 누를 때만'은 스스로 듣고 싶을 때만 들을 수 있어요.</p>`;
-  bindSeg(body, k => { if (['pen', 'guide', 'contrast'].includes(k) && G.mode === 'battle') Battle.setupPad(true); });
+  bindSeg(body, k => { if (k === 'hero') { buildHero(); World.drawPlayer(); } if (['pen', 'guide', 'contrast'].includes(k) && G.mode === 'battle') Battle.setupPad(true); });
 }
 function renderTeacher(){
   const body = $('#teacherBody');
@@ -1924,7 +1949,7 @@ async function boot(){
   fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe($('#frame')); addEventListener('resize', fit);
   applySettings(); TTS.init();
   $('#logoBall').src = BALL_URL; $$('.title-balls img').forEach(i => i.src = BALL_URL);
-  World.init(); Battle.init(); bindUI();
+  World.init(); buildHero(); Battle.init(); bindUI();
   await DB.open(); await DB.loadAll(); updateCounts();
   const prog = LS.get(K_PROG, { map: 0 }); G.mapIdx = clamp(prog.map | 0, 0, MAPS.length - 1);
   World.enter(G.mapIdx, null);
