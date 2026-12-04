@@ -345,6 +345,58 @@ body.hc .wild.t-C img{filter:brightness(0) drop-shadow(1px 0 0 #fff) drop-shadow
 .opt-row .ol{width:330px;font-size:26px}
 .opt-row .og{display:flex;gap:10px;flex-wrap:wrap;flex:1}
 .opt-row .og .btn{min-height:58px;font-size:22px}
+/* ---- 학습지 출력 (교사 메뉴) ---- */
+.pr-wrap{display:flex;gap:16px;align-items:flex-start}
+.pr-left{flex:1;min-width:0}
+.pr-left .opt-row .ol{width:200px;font-size:23px;white-space:nowrap}
+.pr-left .opt-row .og .btn{min-height:50px;font-size:20px;padding:6px 12px}
+.pr-right{width:390px;flex:none;position:sticky;top:0;display:flex;flex-direction:column;gap:10px}
+.pr-right .btn-print{min-height:70px;font-size:28px}
+#prInfo{font-size:19px;color:#bcd;text-align:center}
+#prPreview{height:420px;overflow-y:auto;background:#556;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:10px;touch-action:pan-y}
+.pv-wrap{flex:none;overflow:hidden;background:#fff;box-shadow:0 2px 8px #0008}
+.pr-pick-head{display:flex;align-items:center;gap:10px;margin:12px 0 8px;font-size:24px;color:#ffe07a}
+.pr-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.pr-chip{background:#0e2532;border:3px solid #3e6a80;border-radius:10px;color:#fff;display:flex;flex-direction:column;align-items:center;padding:4px;font-size:18px;position:relative}
+.pr-chip img{width:64px;height:64px}
+.pr-chip[aria-pressed="true"]{border-color:#5ccf72;background:#173d2a}
+.pr-chip[aria-pressed="true"]::after{content:'✔';position:absolute;right:6px;top:2px;color:#7dff9a;font-size:22px}
+#printArea{display:none}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{width:auto!important;height:auto!important;overflow:visible!important;background:#fff!important;display:block!important;touch-action:auto}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important}
+  #printArea .pr-page{break-after:page;page-break-after:always}
+  #printArea .pr-page:last-child{break-after:auto;page-break-after:auto}
+}
+.pr-page{width:210mm;height:296mm;padding:10mm 12mm;background:#fff;color:#222;display:flex;flex-direction:column;gap:4mm;overflow:hidden;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:var(--pix)}
+.pr-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.7mm solid #e0aa2c;padding-bottom:2mm;font-size:5mm}
+.pr-head .t{font-size:5.2mm;color:#c0392b;white-space:nowrap}
+.pr-head .who{font-size:4.6mm;white-space:nowrap}
+.pr-head .who u{display:inline-block;width:32mm;border-bottom:.3mm solid #444;text-decoration:none}
+.pr-cards{flex:1;display:grid;gap:4mm;min-height:0}
+.pr-cards.l1{grid-template-rows:1fr}.pr-cards.l2{grid-template-rows:1fr 1fr}.pr-cards.l4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.pr-card{border:.6mm solid #7fb6d0;border-radius:4mm;padding:3mm 4mm;display:flex;flex-direction:column;gap:2.5mm;overflow:hidden;min-height:0}
+.pr-info{display:flex;align-items:center;gap:4mm}
+.pr-spr{flex:none;border-radius:3mm;background:radial-gradient(ellipse at 50% 80%,#d8f0c8 0 45%,#f4fbff 46%);border:.4mm solid #bcd}
+.pr-meta{display:flex;flex-direction:column;gap:1.2mm;font-size:3.8mm;color:#445;min-width:0}
+.pr-meta .nm{font:900 9mm 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Nanum Gothic',sans-serif;color:#1a2a3a}
+.pr-meta .tg{display:inline-block;border:.3mm solid #889;border-radius:2mm;padding:.3mm 2mm;width:max-content}
+.pr-hw{margin-left:auto;text-align:center;font-size:3.2mm;color:#667}
+.pr-hw img{display:block;border:.4mm solid #c9a060;border-radius:2mm;background:#fffef6;image-rendering:auto}
+.pr-rows{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:2mm}
+.pr-row{display:flex;align-items:center;gap:1.5mm}
+.pr-lab{flex:none;width:9mm;font-size:3.2mm;text-align:center;color:#668;line-height:1.2}
+.pr-box{position:relative;flex:none;border:.35mm solid #6aa0c0;margin-left:-.35mm;display:flex;align-items:center;justify-content:center;background:#fff}
+.pr-box::before{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:.25mm dashed #bcd6e6}
+.pr-box::after{content:'';position:absolute;top:50%;left:0;right:0;border-top:.25mm dashed #bcd6e6}
+.pr-box.sp{border-color:transparent;background:none}.pr-box.sp::before,.pr-box.sp::after{display:none}
+.pr-box b{position:relative;z-index:1;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Nanum Gothic',sans-serif;font-weight:700;line-height:1}
+.pr-box b.gray{color:#c3c8ce}
+.pr-box b.outline{color:#fff;-webkit-text-stroke:.3mm #8d96a0}
+.pr-foot{font-size:3.6mm;color:#889;text-align:right}
 .tsec{padding:12px 6px;border-bottom:2px dashed #3e6a80}
 .tsec h3{font-size:28px;color:#ffe07a;margin-bottom:8px}
 .tsec .note{font-size:19px;color:#bcd;margin:6px 0;line-height:1.5}
@@ -377,6 +429,7 @@ body.tts-off #mapHint,body.tts-off #bDialog{padding-right:22px}
 <body>
 <noscript><p style="color:#fff;font-size:24px">이 게임은 자바스크립트가 필요해요.</p></noscript>
 
+<div id="printArea" aria-hidden="true"></div>
 <div id="frame">
 <div id="stage">
 
@@ -521,8 +574,12 @@ body.tts-off #mapHint,body.tts-off #bDialog{padding-right:22px}
   <!-- ============ 교사 설정 / 데이터 관리 ============ -->
   <div id="modalTeacher" class="modal hidden" role="dialog" aria-label="교사 설정">
     <div class="modal-box dp-box">
-      <div class="modal-head"><h2>⚙️ 교사 설정 / 데이터 관리</h2><span class="sp"></span>
+      <div class="modal-head"><h2>⚙️ 교사 메뉴</h2><span class="sp"></span>
         <button class="btn btn-red" data-close><span class="ic">✖</span>닫기</button></div>
+      <div class="tabs" id="teacherTabs">
+        <button class="btn" data-ttab="set">⚙️ 설정 · 데이터</button>
+        <button class="btn" data-ttab="print">🖨️ 학습지 출력</button>
+      </div>
       <div class="scroll" id="teacherBody"></div>
     </div>
   </div>
@@ -633,6 +690,7 @@ const DEFAULT_WORDS = ['사과', '나무', '엄마', '아빠', '친구', '학교
 const DEFAULTS = {
   ttsMode: 'auto', ttsRate: 0.9, bgm: true, sfx: true, volume: 0.7, muted: false,
   pen: 1, guide: 'dashed', contrast: false, hero: 'red', ink: 'navy',
+  prLayout: 1, prRows: 'mix', prStyle: 'gray', prWord: 'name', prHw: true, prName: true,
   reduceMotion: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches),
   wordMode: 'pokemon', words: DEFAULT_WORDS.slice(), timeMul: 1, accEase: 0, autoThrow: false,
 };
@@ -1683,7 +1741,7 @@ const Battle = {
     if (sp.tier === 'L') { await this.say('✨ 전설의 포켓몬이다! ✨'); await sleep(M(900)); }
     await this.say(`야생의 ${josa(sp.name, '이', '가')} 나타났다!`);
     await waitSpeech(1400);
-    if (tok !== this.token) return;
+    if (tok !== this.token || this.started) return; // 이미 쓰기 시작했으면 안내는 건너뜀
     const w = this.word;
     const clockTip = isFinite(this.timeMax) ? '\n✏️ 쓰기 시작하면 시계가 가요!' : '';
     await this.say(clockTip ? `「${w}」${hasBatchim(w) ? '을' : '를'} 따라 써 보자!${clockTip}` : `회색 글자 「${w}」${hasBatchim(w) ? '을' : '를'} 따라 써서 잡아 보자!`, true, `${w}. 회색 글자를 따라 써 보세요!${clockTip ? ' 첫 글씨를 쓰면 시계가 움직여요.' : ''}`);
@@ -1696,6 +1754,7 @@ const Battle = {
   /** 첫 획을 긋는 순간 시계 출발 */
   startClock(){
     this.started = true;
+    if (this.state === 'intro') { this.state = 'writing'; $('#padTip').classList.add('hidden'); } // 소개 말이 끝나기 전에 써도 바로 시작
     if (isFinite(this.timeMax)) { Sfx.open(); const tb = $('#timerBox'); tb.classList.add('go'); setTimeout(() => tb.classList.remove('go'), 700); }
     this.updateMeters();
   },
@@ -1994,7 +2053,11 @@ function renderHelp(){
     `<p class="tsec note" style="font-size:20px;color:#bcd;line-height:1.6">💡 읽어주기를 '끄기'로 하면 🔈 버튼도 숨겨져요. '버튼 누를 때만'은 스스로 듣고 싶을 때만 들을 수 있어요.</p>`;
   bindSeg(body, k => { if (k === 'ink') { renderInkPicker(); if (G.mode === 'battle') Battle.redrawInk(); } if (k === 'hero') { buildHero(); World.drawPlayer(); } if (['pen', 'guide', 'contrast'].includes(k) && G.mode === 'battle') Battle.setupPad(true); });
 }
+let T_TAB = 'set';
 function renderTeacher(){
+  $$('#teacherTabs [data-ttab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.ttab === T_TAB));
+  $('#teacherBody').scrollTop = 0;
+  if (T_TAB === 'print') return renderPrint();
   const body = $('#teacherBody');
   body.innerHTML = `
     <div class="tsec"><h3>📝 따라 쓸 글자</h3>
@@ -2043,6 +2106,99 @@ function renderTeacher(){
     toast('모든 기록을 지웠어요. 새로운 모험을 시작해요!', true);
   };
 }
+/* ---------- 🖨️ 잡은 포켓몬 따라 쓰기 학습지 ---------- */
+const PR = { sel: null };
+function prSpecies(){ // 잡은 포켓몬 (종류별 1개, 도감 번호 순)
+  return [...Dex.groups().entries()].sort((a, b) => a[0] - b[0]).map(([id, recs]) => ({ id, recs, last: recs[recs.length - 1] }));
+}
+function renderPrint(){
+  const body = $('#teacherBody'), list = prSpecies();
+  if (!PR.sel) PR.sel = new Set(list.map(x => x.id));
+  if (!list.length) { body.innerHTML = `<div class="empty" style="font-size:28px;text-align:center;padding:60px 0;line-height:1.7">아직 잡은 포켓몬이 없어요.<br>학생이 포켓몬을 잡으면 여기에서 따라 쓰기 학습지를 만들 수 있어요. 🖨️</div>`; $('#printArea').innerHTML = ''; return; }
+  body.innerHTML = `<div class="pr-wrap">
+    <div class="pr-left">
+      ${segRow('prLayout', '📄 한 장에', [[1, '1마리 (크게)'], [2, '2마리'], [4, '4마리']])}
+      ${segRow('prRows', '✏️ 쓰기 줄', [['trace', '모두 따라'], ['mix', '따라 + 혼자'], ['alone', '혼자 많이']])}
+      ${segRow('prStyle', '🔤 따라 쓸 글자', [['gray', '흐린 회색'], ['outline', '테두리 글자']])}
+      ${segRow('prWord', '📝 쓸 낱말', [['name', '포켓몬 이름'], ['word', '게임에서 쓴 낱말']])}
+      ${segRow('prHw', '🖼️ 손글씨 그림', [[true, '넣기'], [false, '빼기']])}
+      ${segRow('prName', '👤 이름·날짜 칸', [[true, '넣기'], [false, '빼기']])}
+      <div class="pr-pick-head">🐾 출력할 포켓몬 <span id="prCount" style="color:#bcd;font-size:20px"></span><span class="sp" style="flex:1"></span>
+        <button class="btn btn-small" id="prAll">✅ 모두 고르기</button><button class="btn btn-small btn-gray" id="prNone">⬜ 모두 빼기</button></div>
+      <div class="pr-pick">${list.map(x => `<button class="pr-chip" data-pid="${x.id}" aria-pressed="${PR.sel.has(x.id)}"><img src="${dpUrl(x.id)}" alt="">${esc(x.last.name)}</button>`).join('')}</div>
+    </div>
+    <div class="pr-right">
+      <button id="btnPrint" class="btn btn-gold btn-print"><span class="ic">🖨️</span>인쇄하기</button>
+      <div id="prInfo"></div>
+      <div id="prPreview" class="scroll" aria-label="인쇄 미리보기"></div>
+    </div></div>`;
+  body.querySelectorAll('.pr-chip img').forEach(im => im.addEventListener('error', () => { im.src = PLACEHOLDER; }, { once: true }));
+  bindSeg(body, () => buildPrint());
+  body.querySelectorAll('.pr-chip').forEach(b => b.onclick = () => {
+    const id = +b.dataset.pid; PR.sel.has(id) ? PR.sel.delete(id) : PR.sel.add(id);
+    b.setAttribute('aria-pressed', PR.sel.has(id)); Sfx.click(); buildPrint();
+  });
+  const all = on => { PR.sel = new Set(on ? list.map(x => x.id) : []); body.querySelectorAll('.pr-chip').forEach(b => b.setAttribute('aria-pressed', on)); Sfx.click(); buildPrint(); };
+  $('#prAll').onclick = () => all(true); $('#prNone').onclick = () => all(false);
+  $('#btnPrint').onclick = doPrint;
+  buildPrint();
+}
+/** 학습지 한 칸(포켓몬 1마리) */
+function prCard(x, L){
+  const r = x.last, word = (S.prWord === 'word' && r.word ? r.word : r.name).trim(), chars = [...word];
+  const R = L === 2 ? 3 : L === 4 ? 4 : 6;
+  const nTrace = S.prRows === 'trace' ? R : S.prRows === 'alone' ? (L === 2 ? 1 : 2) : (L === 2 ? 2 : R - 2);
+  const avail = L === 4 ? 72 : 162, base = L === 1 ? 30 : L === 2 ? 24 : 19;
+  const box = Math.min(base, Math.floor(avail / Math.max(1, chars.length) * 10) / 10);
+  let rows = '';
+  for (let i = 0; i < R; i++) {
+    const tr = i < nTrace;
+    rows += `<div class="pr-row"><span class="pr-lab">${tr ? '따라<br>쓰기' : '혼자<br>쓰기'}</span>${chars.map(ch => ch === ' '
+      ? `<span class="pr-box sp" style="width:${box * 0.5}mm;height:${box}mm"></span>`
+      : `<span class="pr-box" style="width:${box}mm;height:${box}mm">${tr ? `<b class="${S.prStyle}" style="font-size:${(box * 0.78).toFixed(1)}mm">${esc(ch)}</b>` : ''}</span>`).join('')}</div>`;
+  }
+  const spr = L === 1 ? 40 : L === 2 ? 30 : 24, t = POKE[x.id].tier;
+  const hw = S.prHw && L !== 4 && r.img ? `<div class="pr-hw"><img src="${r.img}" style="width:${L === 1 ? 64 : 52}mm;height:${L === 1 ? 32.5 : 26.4}mm" alt="">게임에서 쓴 글씨 · 정확도 ${r.acc}%</div>` : '';
+  return `<div class="pr-card"><div class="pr-info">
+      <img class="pr-spr" data-sid="${x.id}" src="${dpUrl(x.id)}" style="width:${spr}mm;height:${spr}mm" alt="">
+      <div class="pr-meta"><span class="nm" style="font-size:${L === 4 ? 6.5 : 9}mm">${esc(word)}</span>
+        ${word !== r.name ? `<span>포켓몬: ${esc(r.name)}</span>` : ''}
+        <span>No.${pad3(x.id)} · ${POKE[x.id].types.map(k => TYPE_KO[k]).join('·')} 타입</span>
+        <span class="tg">${TIERS[t].stars} ${TIERS[t].name}</span>
+        ${L !== 4 ? `<span>처음 잡은 날: ${fmtDate(x.recs[0].date).split(' ').slice(0, 3).join(' ')}</span>` : ''}</div>${hw}
+    </div><div class="pr-rows">${rows}</div></div>`;
+}
+/** 인쇄용 A4 페이지 만들기 + 미리보기 */
+function buildPrint(){
+  const L = S.prLayout || 1, items = prSpecies().filter(x => PR.sel.has(x.id)), pages = [];
+  for (let i = 0; i < items.length; i += L) pages.push(items.slice(i, i + L));
+  const head = `<div class="pr-head"><span class="t">● 손글씨 탐험대 · 따라 쓰기 학습지</span>${S.prName ? '<span class="who">이름 <u></u> &nbsp;날짜 <u style="width:26mm"></u></span>' : ''}</div>`;
+  const html = pages.map((pg, i) => `<section class="pr-page">${head}<div class="pr-cards l${L}">${pg.map(x => prCard(x, L)).join('')}</div>
+    <div class="pr-foot">☆ ☆ ☆ 참 잘했어요! · ${i + 1} / ${pages.length}</div></section>`).join('');
+  const area = $('#printArea'); area.innerHTML = html;
+  const fix = root => root.querySelectorAll('img.pr-spr').forEach(im => imgFallback(im, spriteUrls(+im.dataset.sid)));
+  fix(area);
+  const cnt = $('#prCount'); if (cnt) cnt.textContent = `(${items.length} / ${prSpecies().length}마리)`;
+  const info = $('#prInfo'); if (!info) return;
+  info.textContent = items.length ? `A4 세로 · ${pages.length}장 · 포켓몬 ${items.length}마리` : '출력할 포켓몬을 골라 주세요';
+  const pv = $('#prPreview'), k = 340 / 794; pv.innerHTML = '';
+  area.querySelectorAll('.pr-page').forEach(pg => {
+    const w = document.createElement('div'); w.className = 'pv-wrap'; w.style.width = 340 + 'px'; w.style.height = Math.round(1119 * k) + 'px';
+    const c = pg.cloneNode(true); c.style.transform = `scale(${k})`; c.style.transformOrigin = '0 0'; w.appendChild(c); pv.appendChild(w);
+  });
+  fix(pv);
+}
+async function doPrint(){
+  AE.init();
+  if (!PR.sel || !PR.sel.size) { Sfx.bump(); toast('출력할 포켓몬을 먼저 골라 주세요'); return; }
+  buildPrint(); Sfx.open(); toast('🖨️ 인쇄 화면을 여는 중이에요…');
+  // 그림이 다 불러와진 다음 인쇄 (최대 4초)
+  const imgs = [...$('#printArea').querySelectorAll('img')];
+  await Promise.race([Promise.all(imgs.map(im => im.complete ? 0 : new Promise(r => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); }))), sleep(4000)]);
+  await sleep(200);
+  window.print();
+}
+
 function confirmBox({ title, msg, ok = '확인', cancel = '취소', danger = false }){
   return new Promise(res => {
     const m = $('#modalConfirm'); m.querySelector('h2').textContent = title; m.querySelector('.cmsg').textContent = msg;
@@ -2180,7 +2336,8 @@ function bindUI(){
   $('#btnTestVoice').onclick = () => TTS.speak('안녕하세요! 저는 손글씨 탐험대의 목소리예요.', true);
   // 교사 설정: 학생이 실수로 열지 않도록 1.2초 길게 누르기
   const tb = $('#btnTeacher'); let lp = null;
-  const openTeacher = () => { if (G.mode === 'battle') return; AE.init(); Sfx.open(); renderTeacher(); openModal('#modalTeacher'); };
+  const openTeacher = () => { if (G.mode === 'battle') return; AE.init(); Sfx.open(); T_TAB = 'set'; renderTeacher(); openModal('#modalTeacher'); };
+  $('#teacherTabs').onclick = e => { const b = e.target.closest('[data-ttab]'); if (!b) return; Sfx.click(); T_TAB = b.dataset.ttab; renderTeacher(); };
   tb.addEventListener('pointerdown', () => { tb.classList.add('holding'); lp = setTimeout(() => { lp = null; tb.classList.remove('holding'); openTeacher(); }, 1200); });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => tb.addEventListener(ev, () => {
     if (lp) { clearTimeout(lp); lp = null; if (tb.classList.contains('holding')) { tb.classList.remove('holding'); toast('선생님 메뉴는 버튼을 길게(1초) 눌러 주세요'); } }
