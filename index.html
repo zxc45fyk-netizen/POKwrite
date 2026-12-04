@@ -97,12 +97,12 @@ button{font-family:var(--pix);cursor:pointer}
 .tb-left img{width:40px;height:40px}
 .tb-title{font-size:24px;color:#ffe07a;text-shadow:3px 3px 0 #0a1820;white-space:nowrap}
 .tb-mid{flex:1;display:flex;gap:10px;justify-content:center;min-width:0}
-.chip{font-size:22px;padding:8px 14px;border-radius:8px;background:#0a1d28;border:3px solid #7fb6d0;white-space:nowrap}
+.chip{font-size:21px;padding:8px 12px;border-radius:8px;background:#0a1d28;border:3px solid #7fb6d0;white-space:nowrap}
 .tb-right{display:flex;gap:12px;flex:none}
 #topbar .btn{min-height:56px;font-size:22px;padding:4px 14px}
 #btnTeacher.holding::after{content:"";position:absolute;left:0;bottom:0;height:6px;background:#ffe066;animation:holdfill 1.2s linear forwards}
 @keyframes holdfill{from{width:0}to{width:100%}}
-body.in-battle #btnDex,body.in-battle #btnTeacher{opacity:.4;pointer-events:none}
+body.in-battle #btnDex,body.in-battle #btnTeacher,body.in-battle #btnShop{opacity:.4;pointer-events:none}
 
 /* ===============================================================
    4. 월드(타일맵) 화면
@@ -111,7 +111,7 @@ body.in-battle #btnDex,body.in-battle #btnTeacher{opacity:.4;pointer-events:none
 #mapCanvas{position:absolute;left:0;top:0;width:1280px;height:640px}
 #ents{position:absolute;inset:0}
 #weather{position:absolute;inset:0;pointer-events:none;z-index:2000;overflow:hidden}
-.player{position:absolute;left:0;top:0;width:48px;height:70px;pointer-events:none}
+.player{position:absolute;left:0;top:0;width:60px;height:100px;pointer-events:none}
 .tapmark{position:absolute;width:32px;height:32px;border:4px dashed #fff;border-radius:6px;pointer-events:none;animation:tapm .6s ease-out forwards;z-index:5}
 @keyframes tapm{from{opacity:1;transform:scale(1.4)}to{opacity:0;transform:scale(.8)}}
 
@@ -181,7 +181,7 @@ body.hc .wild.t-C img{filter:brightness(0) drop-shadow(1px 0 0 #fff) drop-shadow
 #playerPlat{left:8px;top:356px;width:250px;height:64px}
 #enemyImg{position:absolute;left:246px;top:28px;width:240px;height:240px;transform-origin:50% 100%;transition:filter .9s}
 #enemyImg.sil{filter:brightness(0)}
-#trainerBack{position:absolute;left:88px;top:286px;width:80px;height:110px}
+#trainerBack{position:absolute;left:88px;top:279px;width:80px;height:128px}
 .enemy-box{position:absolute;left:12px;top:12px;width:300px;padding:8px 14px;z-index:5;
   background:linear-gradient(#fbfbf2,#e2e2d2);color:#283038;border:4px solid #3a4450;border-radius:6px 26px 6px 6px;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
 .eb-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -203,6 +203,10 @@ body.hc .wild.t-C img{filter:brightness(0) drop-shadow(1px 0 0 #fff) drop-shadow
 #accBox.ok #accBar{background:linear-gradient(90deg,#ffe07a,#ffb800)}
 #accBox.ok{border-color:#ffe066;box-shadow:0 0 12px #ffcc33}
 .goal-mark{position:absolute;top:-6px;width:4px;height:24px;background:#ff4d6d;box-shadow:0 0 0 2px #fff}
+#timerBox.wait{border-color:#5ccf72;animation:waitPulse .8s ease-in-out infinite alternate}
+#timerBox.wait b{color:#7dff9a}
+@keyframes waitPulse{to{box-shadow:0 0 14px #5ccf72}}
+#timerBox.go{box-shadow:0 0 22px 6px #ffe066}
 #timerBox.warn{border-color:#ff6b6b;animation:warnPulse .5s ease-in-out infinite alternate}
 #timerBox.warn .fill{background:#ff6b6b}
 @keyframes warnPulse{to{box-shadow:0 0 14px #ff6b6b}}
@@ -239,21 +243,47 @@ body.hc .wild.t-C img{filter:brightness(0) drop-shadow(1px 0 0 #fff) drop-shadow
 /* ===============================================================
    6. 타이틀 화면
    =============================================================== */
-#title{position:absolute;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+#title{position:absolute;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
   background:radial-gradient(circle at 50% 40%,rgba(20,50,70,.55),rgba(5,12,18,.92))}
 .logo{text-align:center}
 .logo .l1{font-size:44px;color:#ffd84a;letter-spacing:6px;
   text-shadow:4px 0 #1a2a6a,-4px 0 #1a2a6a,0 4px #1a2a6a,0 -4px #1a2a6a,4px 4px #1a2a6a,-4px -4px #1a2a6a,4px -4px #1a2a6a,-4px 4px #1a2a6a,0 10px 0 #000}
-.logo .l2{font-size:84px;color:#fff;margin-top:6px;
+.logo .l2{font-size:72px;color:#fff;margin-top:6px;
   text-shadow:5px 0 #2f6fd0,-5px 0 #2f6fd0,0 5px #2f6fd0,0 -5px #2f6fd0,5px 5px #2f6fd0,-5px -5px #2f6fd0,5px -5px #2f6fd0,-5px 5px #2f6fd0,0 12px 0 #000}
 .title-balls{display:flex;gap:16px;align-items:end}
-.title-balls img{width:64px;height:64px;animation:qbob 1.2s ease-in-out infinite}
-.title-balls img:nth-child(2){animation-delay:.2s;width:84px;height:84px}
+.title-balls img{width:52px;height:52px;animation:qbob 1.2s ease-in-out infinite}
+.title-balls img:nth-child(2){animation-delay:.2s;width:68px;height:68px}
 .title-balls img:nth-child(3){animation-delay:.4s}
 #title .sub{font-size:30px;color:#dff}
 #title .btns{display:flex;gap:22px}
 #title .btns .btn{min-height:84px;font-size:32px;padding:8px 34px}
 #title .note{font-size:20px;color:#9cc}
+/* 글씨 색깔 고르기 */
+.ink-pick{display:flex;align-items:center;gap:14px;background:rgba(10,29,40,.88);border:3px solid #7fb6d0;border-radius:14px;padding:10px 18px}
+.ink-label{font-size:26px;color:#ffe07a;white-space:nowrap}
+.ink-row{display:flex;gap:10px}
+.ink-sw{width:56px;height:56px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 3px #0a1820;position:relative;padding:0}
+.ink-sw[aria-pressed="true"]{box-shadow:0 0 0 4px #ffe066,0 0 14px 4px #ffe066;transform:scale(1.12)}
+.ink-sw[aria-pressed="true"]::after{content:'✔';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;text-shadow:0 0 3px #000,0 0 3px #000}
+.ink-sample{background:#fffef6;border-radius:8px;padding:2px 14px;min-width:150px;text-align:center;border:3px solid #e0aa2c}
+.ink-sample b{font:900 40px 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+.ink-sample b.rainbow{background:linear-gradient(90deg,#e8303a,#f08a1a,#e8c020,#2aa84a,#2a6ae0,#8a3ad0);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 상점 */
+.coin-chip{border-color:#ffe066!important;color:#ffe07a}
+.shop-body{display:flex;gap:16px;flex:1;min-height:0}
+.shop-left{width:300px;flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;background:#0e2532;border:3px solid #7fb6d0;border-radius:10px;padding:12px}
+#shopTryNote{font-size:21px;white-space:nowrap;color:#ffe07a;text-align:center;min-height:30px}
+.shop-stage{width:260px;height:300px;display:flex;align-items:flex-end;justify-content:center;border-radius:8px;border:3px solid #fff;
+  background:radial-gradient(ellipse 110px 26px at 50% 86%,#7cc85a 0 98%,transparent 100%),linear-gradient(#9fe0ff,#d6f4ff 62%,#9cdc78 62%)}
+#shopPreview{width:160px;height:200px;margin-bottom:22px}
+#shopGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-content:start}
+.shop-card{background:#0e2532;border:3px solid #3e6a80;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;cursor:pointer}
+.shop-card.on{border-color:#5ccf72;box-shadow:0 0 10px #5ccf72}
+.shop-card.trying{border-color:#ffe066;box-shadow:0 0 12px #ffcc33}
+.sc-img{width:60px;height:96px;padding:8px 14px 0;box-sizing:content-box;border-radius:6px;background:linear-gradient(#9fe0ff 66%,#9cdc78 66%)}
+.sc-name{font-size:21px;text-align:center}
+.sc-lock{font-size:16px;color:#9cc}
+.shop-card .btn{width:100%}
 
 /* ===============================================================
    7. 화면 전환 효과
@@ -352,12 +382,14 @@ body.tts-off #mapHint,body.tts-off #bDialog{padding-right:22px}
 
   <!-- ============ 상단 메뉴 ============ -->
   <header id="topbar">
-    <div class="tb-left"><img id="logoBall" alt=""><div class="tb-title">손글씨 탐험대</div></div>
+    <div class="tb-left"><img id="logoBall" alt="손글씨 탐험대"></div>
     <div class="tb-mid">
       <div id="mapBadge" class="chip" aria-live="polite">🌿 태초의 초원</div>
       <div id="dexCount" class="chip">📖 0 / 386</div>
+      <div id="coinCount" class="chip coin-chip" aria-label="내 코인">🪙 0</div>
     </div>
     <div class="tb-right">
+      <button id="btnShop" class="btn btn-gold"><span class="ic">🛍️</span>상점</button>
       <button id="btnDex" class="btn"><span class="ic">📖</span>도감</button>
       <button id="btnHelp" class="btn btn-green"><span class="ic">🧩</span>도움 설정</button>
       <button id="btnMute" class="btn btn-gray" aria-label="소리 켜기 끄기"><span class="ic">🔊</span></button>
@@ -386,7 +418,7 @@ body.tts-off #mapHint,body.tts-off #bDialog{padding-right:22px}
         <div id="enemyPlat" class="plat grass"></div>
         <img id="enemyImg" class="sil" alt="">
         <div id="playerPlat" class="plat grass"></div>
-        <canvas id="trainerBack" width="80" height="110"></canvas>
+        <canvas id="trainerBack" width="80" height="128"></canvas>
         <canvas id="ballFx" class="hidden" width="48" height="48"></canvas>
         <div id="starFx"></div>
       </div>
@@ -425,7 +457,12 @@ body.tts-off #mapHint,body.tts-off #bDialog{padding-right:22px}
     <div class="sub">글씨를 따라 쓰고, 포켓몬을 모아요!</div>
     <div class="btns">
       <button id="btnStart" class="btn btn-gold"><span class="ic">▶</span>모험 시작하기</button>
+      <button id="btnTitleShop" class="btn"><span class="ic">🛍️</span>상점</button>
       <button id="btnTitleHelp" class="btn btn-green"><span class="ic">🧩</span>도움 설정</button>
+    </div>
+    <div class="ink-pick" role="group" aria-label="글씨 색깔 고르기">
+      <span class="ink-label">✏️ 글씨 색깔</span><div id="inkSwatches" class="ink-row"></div>
+      <span class="ink-sample"><b id="inkSample">가나다</b></span>
     </div>
     <div class="note" id="titleNote">🔊 버튼을 누르면 음악과 목소리가 나와요</div>
   </section>
@@ -447,6 +484,27 @@ body.tts-off #mapHint,body.tts-off #bDialog{padding-right:22px}
         <button class="btn" data-tab="g3">3세대 (252~386)</button>
       </div>
       <div class="scroll" id="dexBody"></div>
+    </div>
+  </div>
+
+  <!-- ============ 상점 ============ -->
+  <div id="modalShop" class="modal hidden" role="dialog" aria-label="탐험대 상점">
+    <div class="modal-box dp-box">
+      <div class="modal-head"><h2>🛍️ 탐험대 상점</h2><span class="info">포켓몬 1마리 = 🪙 코인 1개</span><span class="sp"></span>
+        <div id="shopCoins" class="chip coin-chip" style="font-size:28px">🪙 0</div>
+        <button class="btn btn-red" data-close><span class="ic">✖</span>닫기</button></div>
+      <div class="tabs" id="shopTabs">
+        <button class="btn" data-cat="hat">🧢 모자</button><button class="btn" data-cat="outfit">👕 옷</button>
+        <button class="btn" data-cat="acc">🕶️ 액세서리</button><button class="btn" data-cat="ride">🛹 탈것</button>
+      </div>
+      <div class="shop-body">
+        <div class="shop-left">
+          <div id="shopTryNote">😊 지금 내 모습</div>
+          <div class="shop-stage"><canvas id="shopPreview" width="160" height="200"></canvas></div>
+          <button id="shopUndoTry" class="btn btn-small btn-gray">↩️ 지금 내 모습 보기</button>
+        </div>
+        <div class="scroll" id="shopGrid"></div>
+      </div>
     </div>
   </div>
 
@@ -570,11 +628,11 @@ const LS = {
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
   del(k){ try { localStorage.removeItem(k); } catch (e) {} },
 };
-const K_SET = 'pkw_settings_v1', K_SEEN = 'pkw_seen_v1', K_PROG = 'pkw_progress_v1', K_POKE = 'pkw_poke_v1', K_CAPS = 'pkw_captures_v1';
+const K_SHOP = 'pkw_shop_v1', K_SET = 'pkw_settings_v1', K_SEEN = 'pkw_seen_v1', K_PROG = 'pkw_progress_v1', K_POKE = 'pkw_poke_v1', K_CAPS = 'pkw_captures_v1';
 const DEFAULT_WORDS = ['사과', '나무', '엄마', '아빠', '친구', '학교', '가방', '우유', '바나나', '고마워요', '사랑해요', '안녕하세요'];
 const DEFAULTS = {
   ttsMode: 'auto', ttsRate: 0.9, bgm: true, sfx: true, volume: 0.7, muted: false,
-  pen: 1, guide: 'dashed', contrast: false, hero: 'red',
+  pen: 1, guide: 'dashed', contrast: false, hero: 'red', ink: 'navy',
   reduceMotion: !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches),
   wordMode: 'pokemon', words: DEFAULT_WORDS.slice(), timeMul: 1, accEase: 0, autoThrow: false,
 };
@@ -804,7 +862,7 @@ const TTS = {
     pickV(); speechSynthesis.onvoiceschanged = pickV;
   },
   clean(t){
-    return String(t).replace(/[\u{1F300}-\u{1FAFF}\u{2190}-\u{21FF}\u{2300}-\u{23FF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}★☆♀♂▶◀※·]/gu, ' ').replace(/\s+/g, ' ').trim();
+    return String(t).replace(/[\u{1F300}-\u{1FAFF}\u{2190}-\u{21FF}\u{2300}-\u{23FF}\u{2600}-\u{27BF}\u{25A0}-\u{25FF}\u{2B00}-\u{2BFF}\u{FE0F}★☆♀♂▶◀※·]/gu, ' ').replace(/\s+/g, ' ').trim();
   },
   /** force=true 이면 '버튼만' 모드에서도 읽음 (단, '끄기'면 절대 읽지 않음) */
   speak(text, force = false){
@@ -882,13 +940,116 @@ function heroRows(dir, fi){
   const legs = [HL.stand, HL.a, HL.stand, HL.b][fi];
   return [...(dir === 'up' ? HB_UP : HB_DOWN), ...legs];
 }
-/** 선택한 색으로 걷기 프레임 캔버스 생성 (1배율, 화면에서 3배 확대) */
+/* ===== 꾸미기(상점) 아이템 도트 =====
+   - 캐릭터는 20x32 합성 격자 위 (OX=2, OY=6)에 그려짐
+   - rows: 방향별(down/up/side) 또는 all, y: 캐릭터 기준 행 위치
+   - mode 'under' = 캐릭터 뒤(빈 칸에만) 그리기 */
+const GW = 20, GH = 32, OX = 2, OY = 6;
+const BARE = {
+  down: ['................', '................', '....kkkkkkkk....', '...khhhjjhhhk...', '..khhhjhhhhhhk..', '..khhhhhhhhhhk..', '.khhhhhhhhhhhhk.', '.khhsshhhhsshhk.'],
+  up:   ['................', '................', '....kkkkkkkk....', '...khhhjjhhhk...', '..khhhjhhhhhhk..', '..khhhhhhhhhhk..', '.khhhhhhhhhhhhk.', '.khhhhhhhhhhhhk.'],
+  side: ['................', '................', '...kkkkkk.......', '..khhhjhhk......', '.khhhhhhhhk.....', '.khhhhhhhhhk....', '.khhhhhhhhhk....', '.khhhhhssssk....'],
+};
+const SHOP_ITEMS = [
+  // ---- 모자 ----
+  { id: 'cap', cat: 'hat', name: '탐험 모자', price: 0 },
+  { id: 'straw', cat: 'hat', name: '밀짚모자', price: 2, y: 1, pal: { y: '#f2d27a', Y: '#c8a048', r: '#e04848' }, rows: { all: [
+    '....kkkkkkkk....', '...kyyyyyyyyk...', '...kyYyyyyyyk...', '...krrrrrrrrk...', 'kyyyyyyyyyyyyyyk', 'kYYYYYYYYYYYYYYk', '.kkkkkkkkkkkkkk.'] } },
+  { id: 'beanie', cat: 'hat', name: '방울 털모자', price: 2, y: 0, pal: { B: '#3a7ae0', b: '#2a58b0', W: '#ffffff' }, rows: { all: [
+    '.......kk.......', '......kWWk......', '....kkkWWkkk....', '...kBBBBBBBBk...', '..kBbBBbBBbBBk..', '..kBBBBBBBBBBk..', '.kWWWWWWWWWWWWk.', '.kWWWWWWWWWWWWk.'] } },
+  { id: 'catear', cat: 'hat', name: '고양이 귀', price: 3, y: 0, pal: { E: '#f0a040', n: '#ffb0c8' }, rows: { all: [
+    '..kk........kk..', '..kEk......kEk..', '..kEnk....knEk..', '..kEEkkkkkkEEk..'] } },
+  { id: 'ribbon', cat: 'hat', name: '큰 리본', price: 3, y: 0, pal: { R: '#ff5a8a', r: '#c8305a' }, rows: { all: [
+    '....kk....kk....', '...kRRk..kRRk...', '...kRrRkkRrRk...', '...kRRRkkRRRk...', '....kk.kk.kk....'] } },
+  { id: 'wizard', cat: 'hat', name: '마법사 모자', price: 5, y: -6, pal: { V: '#7a48c8', v: '#4a2a88', y: '#ffd84a' }, rows: { all: [
+    '.........kk.....', '........kVk.....', '.......kVVk.....', '......kVVVk.....', '.....kVVVVk.....', '.....kVVyVVk....', '....kVVyyyVk....',
+    '....kVVVyVVVk...', '...kVVVVVVVVk...', '..kVVVVVVVVVVk..', 'kkVVVVVVVVVVVVkk', 'kvvvvvvvvvvvvvvk', '.kkkkkkkkkkkkkk.'] } },
+  { id: 'crown', cat: 'hat', name: '황금 왕관', price: 8, y: -2, pal: { y: '#ffd84a', Y: '#c89a18', R: '#e83a4a' }, rows: { all: [
+    '...k...kk...k...', '..kyk.kyyk.kyk..', '..kyykyyyykyyk..', '..kyyyyRRyyyyk..', '..kyRyyyyyyRyk..', '..kYYYYYYYYYYk..', '..kkkkkkkkkkkk..'] } },
+  // ---- 옷 ----
+  { id: 'basic', cat: 'outfit', name: '탐험 조끼', price: 0 },
+  { id: 'stripe', cat: 'outfit', name: '줄무늬 티', price: 1, pal: { J: '#ffffff', L: '#ffffff', K: '#c8c8d8' }, stripe: '#e84050' },
+  { id: 'rain', cat: 'outfit', name: '노랑 우비', price: 2, pal: { J: '#f8d030', L: '#ffe880', K: '#c09818', w: '#f8d030' } },
+  { id: 'dino', cat: 'outfit', name: '공룡 옷', price: 3, pal: { J: '#5ac050', L: '#9ae070', K: '#3a8a34', w: '#f0e8a0' } },
+  { id: 'tux', cat: 'outfit', name: '멋쟁이 정장', price: 4, pal: { J: '#2a2a3a', L: '#4a4a5c', K: '#15151f', w: '#ffffff', p: '#2a2a3a', P: '#15151f' } },
+  { id: 'robe', cat: 'outfit', name: '마법사 로브', price: 5, pal: { J: '#6a3aa8', L: '#9a6ad8', K: '#452070', w: '#ffd84a', p: '#6a3aa8', P: '#452070' } },
+  { id: 'gold', cat: 'outfit', name: '반짝 황금옷', price: 7, pal: { J: '#f8c830', L: '#fff0a0', K: '#c08a10', w: '#ffffff', p: '#c08a10', P: '#8a6008' } },
+  // ---- 액세서리 ----
+  { id: 'acc_none', cat: 'acc', name: '없음', price: 0 },
+  { id: 'glasses', cat: 'acc', name: '동글 안경', price: 1, pal: {}, y: { down: 8, side: 7 }, rows: {
+    down: ['...kkkk..kkkk...', '...k..kkkk..k...', '...k..k..k..k...', '...kkkk..kkkk...'],
+    side: ['........kkkk....', '....kkkkk..k....', '........k..k....', '........kkkk....'] } },
+  { id: 'shades', cat: 'acc', name: '선글라스', price: 2, pal: { D: '#20202c', q: '#8a9ab8' }, y: { down: 8, side: 7 }, rows: {
+    down: ['...kkkk..kkkk...', '...kqDkkkkqDk...', '...kDDk..kDDk...', '...kkkk..kkkk...'],
+    side: ['........kkkk....', '....kkkkkqDk....', '........kDDk....', '........kkkk....'] } },
+  { id: 'scarf', cat: 'acc', name: '빨간 목도리', price: 2, pal: { R: '#e03a3a', r: '#a02028' }, y: { down: 12, up: 11, side: 11 }, rows: {
+    down: ['...kkRRRRRRkk...', '..kRRrRRrRRrRk..', '..........kRRk..', '..........kRrk..', '...........kk...'],
+    up:   ['..kRRRRRRRRRRk..', '......kRRk......', '......kRrk......', '......kRRk......', '.......kk.......'],
+    side: ['...kRRRRk.......', '..kRRrRRk.......', '.kRRk...........', '.kRrk...........', '..kk............'] } },
+  { id: 'wings', cat: 'acc', name: '나비 날개', price: 4, mode: 'under', pal: { V: '#c890ff', n: '#ffb0e0' }, y: 10, rows: { all: [
+    'kk............kk', 'kVVk........kVVk', 'kVnVk......kVnVk', 'kVVVk......kVVVk', '.kVVk......kVVk.', '.kVk........kVk.', '..k..........k..'] } },
+  { id: 'cape', cat: 'acc', name: '영웅 망토', price: 5, pal: { M: '#e03a3a', m: '#a02028' }, y: { down: 12, up: 11, side: 11 }, modeBy: { down: 'under', side: 'under' }, rows: {
+    down: ['..kMMMMMMMMMMk..', '.kMMMMMMMMMMMMk.', 'kMM..........MMk', 'kMM..........MMk', 'kMM..........MMk', 'kmM..........Mmk', 'kmM..........Mmk', '.kk..........kk.'],
+    up:   ['..kMMMMMMMMMMk..', '.kMMMMMMMMMMMMk.', '.kMmMMMMMMMMmMk.', '.kMmMMMMMMMMmMk.', '.kMmMMMMMMMMmMk.', '.kMmMMMMMMMMmMk.', '.kMMmMMMMMMmMMk.', '..kkkkkkkkkkkk..'],
+    side: ['..kMk...........', '.kMMk...........', 'kMMMk...........', 'kMMMMk..........', 'kMmMMk..........', 'kmMmMk..........', 'kmmMMk..........', '.kkkk...........'] } },
+  // ---- 탈것 ----
+  { id: 'ride_none', cat: 'ride', name: '걸어가기', price: 0 },
+  { id: 'skate', cat: 'ride', name: '스케이트보드', price: 3, lift: 2, speed: 1.3, pal: { b: '#d07a3a', o: '#e8e8e8' }, rows: {
+    down: ['....kkkkkkkkkkkk....', '...kbbbbbbbbbbbbk...', '....kkkkkkkkkkkk....', '.....kok....kok.....'],
+    side: ['.kkkkkkkkkkkkkkkkkk.', 'kbbbbbbbbbbbbbbbbbbk', '.kkkkkkkkkkkkkkkkkk.', '..kok..........kok..'] } },
+  { id: 'carpet', cat: 'ride', name: '무지개 양탄자', price: 5, lift: 2, speed: 1.4, float: true, pal: { R: '#e84050', y: '#ffd84a', G: '#4ac060', B: '#4a8ae8' }, rows: { all: [
+    '..kkkkkkkkkkkkkkkk..', '.kRRRRRRRRRRRRRRRRk.', '.kyyyyyyyyyyyyyyyyk.', '.kGGGGGGGGGGGGGGGGk.', '.kBBBBBBBBBBBBBBBBk.', '..kkkkkkkkkkkkkkkk..', '..y.y.y.y.y.y.y.y...'] } },
+  { id: 'cloud', cat: 'ride', name: '뭉게구름', price: 6, lift: 4, dy: -2, speed: 1.5, float: true, front: true, pal: { w: '#ffffff', C: '#c8e4ff' }, rows: { all: [
+    '...kkkk.kkkkk.kkk...', '..kwwwwkwwwwwkwwwk..', '.kwwwwwwwwwwwwwwwwk.', 'kwwwwwwwwwwwwwwwwwwk', 'kwwwwwwwwwwwwwwwwwwk', '.kCCwwwwwwwwwwwwCCk.', '..kkkkkkkkkkkkkkkk..'] } },
+  { id: 'hover', cat: 'ride', name: '호버보드', price: 8, lift: 5, speed: 1.6, float: true, pal: { T: '#40e0f0', t: '#2090c0', c: '#a0ffff' }, rows: { all: [
+    '...kkkkkkkkkkkkkk...', '..kTTTTTTTTTTTTTTk..', '..kttttttttttttttk..', '...kkkkkkkkkkkkkk...', '....c.c.c.c.c.c.....'] } },
+];
+const ITEM = {}; SHOP_ITEMS.forEach(it => ITEM[it.id] = it);
+const pickDir = (o, dir) => o == null ? null : (typeof o === 'object' && !Array.isArray(o)) ? (o[dir] !== undefined ? o[dir] : (dir === 'up' && o.down !== undefined && !('up' in o) ? null : o.all)) : o;
+
+/** 캐릭터 + 장착 아이템을 20x32 색상 격자로 합성 */
+function heroGrid(dir, fi, look){
+  const g = Array.from({ length: GH }, () => Array(GW).fill(null));
+  const hat = ITEM[look.hat] || ITEM.cap, outfit = ITEM[look.outfit] || ITEM.basic, acc = ITEM[look.acc], ride = ITEM[look.ride];
+  const riding = !!(ride && ride.rows), lift = riding ? ride.lift : 0;
+  if (riding) fi = 0;
+  const basePal = Object.assign({}, HERO_BASE, HERO_PALS[look.hero] || HERO_PALS.red, outfit.pal || {});
+  let rows = heroRows(dir, fi); if (hat.id !== 'cap') rows = [...BARE[dir], ...rows.slice(8)];
+  const by = OY - lift;
+  const put = (rws, x0, y0, pal, mode, fn) => rws.forEach((r, j) => {
+    const y = y0 + j; if (y < 0 || y >= GH) return;
+    for (let i = 0; i < r.length; i++) {
+      const ch = r[i]; if (ch === '.') continue; const x = x0 + i; if (x < 0 || x >= GW) continue;
+      if (mode === 'under' && g[y][x]) continue;
+      let col = pal[ch] || HERO_BASE[ch]; if (fn) col = fn(ch, j, col); if (col) g[y][x] = col;
+    }
+  });
+  const stripe = outfit.stripe ? (ch, j, col) => ((ch === 'J' || ch === 'L') && j >= 13 && j % 2 === 0 ? outfit.stripe : col) : null;
+  put(rows, OX, by, basePal, 'over', stripe);
+  const layer = (it, wantUnder) => {
+    if (!it || !it.rows) return; const rr = pickDir(it.rows, dir); if (!rr) return;
+    const mode = (it.modeBy && it.modeBy[dir]) || it.mode || 'over';
+    if ((mode === 'under') !== wantUnder) return;
+    const y = pickDir(it.y, dir) || 0; put(rr, OX, by + y, it.pal || {}, mode);
+  };
+  layer(acc, true); layer(hat, false); layer(acc, false);
+  if (riding) { const rr = pickDir(ride.rows, dir === 'up' ? 'down' : dir) || ride.rows.all; put(rr, 0, OY + 22 - lift + (ride.dy || 0), ride.pal, ride.front ? 'over' : 'under'); }
+  return g;
+}
+function heroCanvas(dir, fi, look, scale = 1){
+  const g = heroGrid(dir, fi, look); const c = document.createElement('canvas'); c.width = GW * scale; c.height = GH * scale;
+  const x = c.getContext('2d');
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) if (g[j][i]) { x.fillStyle = g[j][i]; x.fillRect(i * scale, j * scale, scale, scale); }
+  return c;
+}
+/** 현재 장착 아이템으로 걷기 프레임 생성 (20x32 격자, 화면에서 3배) */
 let PL_FR = null;
 function buildHero(){
-  const pal = Object.assign({}, HERO_BASE, HERO_PALS[S.hero] || HERO_PALS.red);
-  PL_FR = {}; for (const d of ['down', 'up', 'side']) PL_FR[d] = [0, 1, 2, 3].map(f => pixCanvas(heroRows(d, f), pal));
-  const tb = $('#trainerBack'); if (tb) { const c = tb.getContext('2d'); c.clearRect(0, 0, tb.width, tb.height); c.drawImage(pixCanvas(heroRows('up', 0), pal, 5), 0, 0); }
-  P.lastKey = '';
+  const look = Shop.look(); PL_FR = {};
+  for (const d of ['down', 'up', 'side']) PL_FR[d] = [0, 1, 2, 3].map(f => heroCanvas(d, f, look, 1));
+  const tb = $('#trainerBack');
+  if (tb) { const c = tb.getContext('2d'); c.clearRect(0, 0, tb.width, tb.height); c.drawImage(heroCanvas('up', 0, look, 4), 0, 0); }
+  P.lastKey = ''; P.ride = ITEM[look.ride] && ITEM[look.ride].rows ? ITEM[look.ride] : null;
 }
 const BALL_ROWS = ['....kkkk....', '..kkrrrrkk..', '.krrWWrrrrk.', '.krWrrrrrrk.', 'krrrrkkrrrrk', 'kkkkkwwkkkkk', 'kwwwkwwkwwwk', 'kwwwwkkwwwwk', '.kwwwwwwwwk.', '.kwwwwwwwgk.', '..kkwwwwkk..', '....kkkk....'];
 const BALL_PAL = { k: '#1a1a24', r: '#e03838', W: '#ff9a9a', w: '#f4f4f4', g: '#c0c0cc' };
@@ -1090,7 +1251,7 @@ const World = {
       this.reach[i] = res.dist;
       this.st[i] = { list: [], max: randi(4, 5), next: 0, pending: false };
     }
-    P.el = document.createElement('canvas'); P.el.width = 48; P.el.height = 70; P.el.className = 'player';
+    P.el = document.createElement('canvas'); P.el.width = 60; P.el.height = 100; P.el.className = 'player';
     P.ctx = P.el.getContext('2d');
     $('#world').addEventListener('pointerdown', e => this.onTap(e));
   },
@@ -1187,14 +1348,15 @@ const World = {
   drawPlayer(){
     const key = P.dir + P.fi + P.flip; const c = P.ctx;
     if (key !== P.lastKey) {
-      P.lastKey = key; c.clearRect(0, 0, 48, 70); c.imageSmoothingEnabled = false;
+      P.lastKey = key; c.clearRect(0, 0, 60, 100); c.imageSmoothingEnabled = false;
       // 발밑 그림자
-      c.fillStyle = 'rgba(0,0,0,.28)'; c.beginPath(); c.ellipse(24, 64, 17, 5, 0, 0, Math.PI * 2); c.fill();
-      const fr = PL_FR[P.dir][P.fi], bob = P.fi % 2 ? -3 : 0; // 걸을 때 살짝 들썩임
-      if (P.flip) { c.save(); c.translate(48, 0); c.scale(-1, 1); c.drawImage(fr, 0, bob, 48, 66); c.restore(); }
-      else c.drawImage(fr, 0, bob, 48, 66);
+      c.fillStyle = 'rgba(0,0,0,.28)'; c.beginPath(); c.ellipse(30, 87, 20, 6, 0, 0, Math.PI * 2); c.fill();
+      // 걸을 때 살짝 들썩임 (탈것은 떠 있는 것만 둥실둥실)
+      const fr = PL_FR[P.dir][P.fi], bob = P.ride ? (P.ride.float && P.fi % 2 ? -3 : 0) : (P.fi % 2 ? -3 : 0);
+      if (P.flip) { c.save(); c.translate(60, 0); c.scale(-1, 1); c.drawImage(fr, 0, bob, 60, 96); c.restore(); }
+      else c.drawImage(fr, 0, bob, 60, 96);
     }
-    P.el.style.transform = `translate(${Math.round(P.x - 24)}px,${Math.round(P.y + 14 - 70)}px)`;
+    P.el.style.transform = `translate(${Math.round(P.x - 30)}px,${Math.round(P.y + 14 - 86)}px)`;
     P.el.style.zIndex = 100 + Math.round(P.y + 11);
   },
   update(dt, now){
@@ -1203,7 +1365,7 @@ const World = {
     // 이동
     if (P.path.length && !G.busy) {
       const n = P.path[0], tx = n.x * TS + 16, ty = n.y * TS + 16;
-      const dx = tx - P.x, dy = ty - P.y, dist = Math.hypot(dx, dy), sp = 200 * dt;
+      const dx = tx - P.x, dy = ty - P.y, dist = Math.hypot(dx, dy), sp = 200 * (P.ride ? P.ride.speed : 1) * dt; // 탈것은 더 빠름
       if (Math.abs(dx) > 0.5) { P.dir = 'side'; P.flip = dx < 0; } else if (Math.abs(dy) > 0.5) P.dir = dy < 0 ? 'up' : 'down';
       if (dist <= sp) {
         P.x = tx; P.y = ty; P.tx = n.x; P.ty = n.y; P.path.shift();
@@ -1409,32 +1571,33 @@ const Battle = {
   },
   toPad(e){ const r = inkCv.getBoundingClientRect(); return { x: (e.clientX - r.left) * PW / r.width, y: (e.clientY - r.top) * PH / r.height }; },
   ctxs(){ return [[inkCtx, 1, this.brush], [thinCtx, EVF, this.brush * EVF], [thickCtx, EVF, (this.brush + this.forgive * 2) * EVF]]; },
-  seg(a, b){
+  seg(a, b, col){
     for (const [c, k, w] of this.ctxs()) {
-      c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = w; c.strokeStyle = c === inkCtx ? (S.contrast ? '#000' : '#23308a') : '#000';
+      c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = w; c.strokeStyle = c === inkCtx ? col : '#000';
       c.beginPath(); c.moveTo(a.x * k, a.y * k); c.lineTo(b.x * k, b.y * k); c.stroke();
     }
   },
-  dot(a){
-    for (const [c, k, w] of this.ctxs()) { c.fillStyle = c === inkCtx ? (S.contrast ? '#000' : '#23308a') : '#000'; c.beginPath(); c.arc(a.x * k, a.y * k, w / 2, 0, Math.PI * 2); c.fill(); }
+  dot(a, col){
+    for (const [c, k, w] of this.ctxs()) { c.fillStyle = c === inkCtx ? col : '#000'; c.beginPath(); c.arc(a.x * k, a.y * k, w / 2, 0, Math.PI * 2); c.fill(); }
   },
   redrawInk(){
     inkCtx.clearRect(0, 0, PW, PH); thinCtx.clearRect(0, 0, EW, EH); thickCtx.clearRect(0, 0, EW, EH);
-    for (const st of this.strokes) { this.dot(st[0]); for (let i = 1; i < st.length; i++) this.seg(st[i - 1], st[i]); }
+    this.strokes.forEach((st, si) => { this.dot(st[0], inkColor(si, 0)); for (let i = 1; i < st.length; i++) this.seg(st[i - 1], st[i], inkColor(si, i)); });
     $('#padTip').classList.toggle('hidden', this.strokes.length > 0);
   },
   pDown(e){
     if (!this.canDraw() || this.pid !== null) return;
     e.preventDefault(); AE.init();
     try { inkCv.setPointerCapture(e.pointerId); } catch (er) {}
-    this.pid = e.pointerId; const pt = this.toPad(e); this.cur = [pt]; this.strokes.push(this.cur); this.dot(pt);
+    this.pid = e.pointerId; const pt = this.toPad(e); this.cur = [pt]; this.strokes.push(this.cur); this.dot(pt, inkColor(this.strokes.length - 1, 0));
+    if (!this.started) this.startClock();
     $('#padTip').classList.add('hidden');
   },
   pMove(e){
     if (e.pointerId !== this.pid || !this.cur) return;
     e.preventDefault();
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
-    for (const ev of (evs.length ? evs : [e])) { const pt = this.toPad(ev), last = this.cur[this.cur.length - 1]; if (Math.hypot(pt.x - last.x, pt.y - last.y) < 1.5) continue; this.seg(last, pt); this.cur.push(pt); }
+    for (const ev of (evs.length ? evs : [e])) { const pt = this.toPad(ev), last = this.cur[this.cur.length - 1]; if (Math.hypot(pt.x - last.x, pt.y - last.y) < 1.5) continue; this.seg(last, pt, inkColor(this.strokes.length - 1, this.cur.length)); this.cur.push(pt); }
     if (!this.evalT) this.evalT = setTimeout(() => { this.evalT = null; this.evaluate(); }, 120);
   },
   pUp(e){
@@ -1473,7 +1636,9 @@ const Battle = {
     $('#accText').textContent = this.acc + '%'; $('#accBar').style.width = this.acc + '%';
     $('#accBox').classList.toggle('ok', this.acc >= this.target);
     const inf = !isFinite(this.timeMax);
-    $('#timeText').textContent = inf ? '제한 없음' : Math.ceil(Math.max(0, this.time)) + '초';
+    const waiting = !inf && !this.started && (this.state === 'writing' || this.state === 'intro');
+    $('#timeText').textContent = inf ? '제한 없음' : waiting ? '✏️ 쓰면 시작!' : Math.ceil(Math.max(0, this.time)) + '초';
+    $('#timerBox').classList.toggle('wait', waiting);
     $('#timeBar').style.width = inf ? '100%' : clamp(this.time / this.timeMax * 100, 0, 100) + '%';
     $('#timerBox').classList.toggle('warn', !inf && this.time <= 5 && this.state === 'writing');
   },
@@ -1488,7 +1653,7 @@ const Battle = {
     const tier = TIERS[sp.tier], m = MAPS[G.mapIdx];
     this.target = Math.max(50, tier.acc - S.accEase);
     this.timeMax = S.timeMul ? tier.time * S.timeMul : Infinity; this.time = this.timeMax;
-    this.retries = 1; this.goal = false; this.praised = false; this.acc = 0; this.state = 'intro'; this.lastTick = 0;
+    this.retries = 1; this.started = false; this.goal = false; this.praised = false; this.acc = 0; this.state = 'intro'; this.lastTick = 0;
     this.word = pickWord(sp);
     // 화면 구성
     const sc = $('#bScene'); sc.className = 'b-scene bg-' + m.key;
@@ -1520,15 +1685,22 @@ const Battle = {
     await waitSpeech(1400);
     if (tok !== this.token) return;
     const w = this.word;
-    await this.say(`회색 글자 「${w}」${hasBatchim(w) ? '을' : '를'} 따라 써서 잡아 보자!`, true, `${w}. 회색 글자를 따라 써 보세요!`);
+    const clockTip = isFinite(this.timeMax) ? '\n✏️ 쓰기 시작하면 시계가 가요!' : '';
+    await this.say(clockTip ? `「${w}」${hasBatchim(w) ? '을' : '를'} 따라 써 보자!${clockTip}` : `회색 글자 「${w}」${hasBatchim(w) ? '을' : '를'} 따라 써서 잡아 보자!`, true, `${w}. 회색 글자를 따라 써 보세요!${clockTip ? ' 첫 글씨를 쓰면 시계가 움직여요.' : ''}`);
     await waitSpeech(900);
     if (tok !== this.token || this.state !== 'intro') return;
     this.state = 'writing'; this.updateMeters();
   },
   setButtons(on){ ['#btnUndo', '#btnErase', '#btnThrow', '#btnRun'].forEach(s => $(s).disabled = !on); },
 
+  /** 첫 획을 긋는 순간 시계 출발 */
+  startClock(){
+    this.started = true;
+    if (isFinite(this.timeMax)) { Sfx.open(); const tb = $('#timerBox'); tb.classList.add('go'); setTimeout(() => tb.classList.remove('go'), 700); }
+    this.updateMeters();
+  },
   update(dt){
-    if (this.state !== 'writing' || G.modal || !isFinite(this.timeMax)) return;
+    if (this.state !== 'writing' || G.modal || !isFinite(this.timeMax) || !this.started) return;
     this.time -= dt;
     const sec = Math.ceil(this.time);
     if (sec <= 5 && sec > 0 && sec !== this.lastTick) { this.lastTick = sec; Sfx.tick(); }
@@ -1609,9 +1781,9 @@ const Battle = {
     this.popup('timeout');
   },
   retry(){
-    this.retries--; this.time = this.timeMax; this.lastTick = 0; $('#bPop').classList.add('hidden');
+    this.retries--; this.time = this.timeMax; this.lastTick = 0; this.started = false; $('#bPop').classList.add('hidden');
     this.state = 'writing'; this.updateMeters();
-    this.say('한 번 더 해 봐요! 천천히 따라 쓰면 돼요. 💪');
+    this.say('한 번 더 해 봐요! 다시 쓰기 시작하면 시계가 움직여요. 💪');
   },
   async flee(){
     $('#bPop').classList.add('hidden');
@@ -1624,9 +1796,9 @@ const Battle = {
       html = `<h2>🎉 포획 성공!</h2>
         <div class="pop-row"><img class="pspr" src="${esc(sp.sprite)}" alt="">
         <figure class="wood-frame"><img src="${rec.img}" width="354" height="180" alt="내가 쓴 글씨"></figure></div>
-        <p>${esc(josa(sp.name, '을', '를'))} 잡았어요! <span class="tier t-${sp.tier}">${TIERS[sp.tier].stars} ${TIERS[sp.tier].name}</span><br>내 글씨 정확도 <b>${rec.acc}%</b> — 정말 멋져요!</p>
+        <p>${esc(josa(sp.name, '을', '를'))} 잡았어요! <span class="tier t-${sp.tier}">${TIERS[sp.tier].stars} ${TIERS[sp.tier].name}</span><br>내 글씨 정확도 <b>${rec.acc}%</b> — 정말 멋져요!<br><span style="color:#ffe07a">🪙 코인 +1 (지금 ${Shop.coins()}개) · 상점에서 꾸미기 아이템을 살 수 있어요!</span></p>
         <div class="pop-btns"><button class="btn btn-gold" data-a="map"><span class="ic">🗺️</span>탐험 계속하기</button><button class="btn" data-a="dex"><span class="ic">📖</span>도감 보기</button></div>`;
-      speech = `${josa(sp.name, '을', '를')} 잡았어요! 정말 멋져요!`;
+      speech = `${josa(sp.name, '을', '를')} 잡았어요! 정말 멋져요! 코인 하나를 받았어요!`;
     } else if (kind === 'timeout') {
       const can = this.retries > 0;
       html = `<h2>⏰ 시간이 다 됐어요!</h2><p>${esc(josa(sp.name, '이', '가'))} 도망가려고 해요!<br>${can ? '괜찮아요. 한 번 더 해 볼까요?' : ''}</p>
@@ -1814,12 +1986,13 @@ function renderHelp(){
     segRow('sfx', '🔔 효과음', [[true, '켜기'], [false, '끄기']]) +
     segRow('volume', '🔊 소리 크기', [[0.35, '작게'], [0.7, '보통'], [1, '크게']]) +
     segRow('hero', '🧢 내 탐험대원 색', [['red', '❤️ 빨강'], ['blue', '💙 파랑'], ['green', '💚 초록'], ['pink', '🩷 분홍']]) +
+    segRow('ink', '🖍️ 글씨 색깔', INK_COLORS.map(([k, c, n]) => [k, `<span style="color:${c || '#f0a'}">●</span> ${n}`])) +
     segRow('pen', '✏️ 펜 굵기', [[1, '보통'], [1.3, '굵게'], [1.6, '아주 굵게']]) +
     segRow('guide', '🔠 따라 쓰기 글자 모양', [['dashed', '점선 글자'], ['solid', '진한 회색 글자']]) +
     segRow('contrast', '🌓 선명한 화면 (고대비)', [[false, '기본'], [true, '선명하게']]) +
     segRow('reduceMotion', '🌙 번쩍임·움직임 줄이기', [[false, '기본'], [true, '줄이기']]) +
     `<p class="tsec note" style="font-size:20px;color:#bcd;line-height:1.6">💡 읽어주기를 '끄기'로 하면 🔈 버튼도 숨겨져요. '버튼 누를 때만'은 스스로 듣고 싶을 때만 들을 수 있어요.</p>`;
-  bindSeg(body, k => { if (k === 'hero') { buildHero(); World.drawPlayer(); } if (['pen', 'guide', 'contrast'].includes(k) && G.mode === 'battle') Battle.setupPad(true); });
+  bindSeg(body, k => { if (k === 'ink') { renderInkPicker(); if (G.mode === 'battle') Battle.redrawInk(); } if (k === 'hero') { buildHero(); World.drawPlayer(); } if (['pen', 'guide', 'contrast'].includes(k) && G.mode === 'battle') Battle.setupPad(true); });
 }
 function renderTeacher(){
   const body = $('#teacherBody');
@@ -1838,6 +2011,9 @@ function renderTeacher(){
       <p class="note">기본: 일반·고급 90% · 희귀 92% · 전설 95% (최소 50%)<br>정확도 = 가이드 글자 채움 비율 − 가이드 밖 이탈 페널티 × 0.5 (이탈 페널티 = 밖으로 나간 잉크 ÷ 글자 면적)</p></div>
     <div class="tsec"><h3>⚪ 몬스터볼 던지기</h3>
       ${segRow('autoThrow', '던지는 방법', [[false, '포획하기 버튼 누르기'], [true, '목표 달성하면 자동']])}</div>
+    <div class="tsec"><h3>🪙 상점 코인</h3>
+      <p class="note">코인 = 잡은 포켓몬 수 + 선물 코인 − 쓴 코인 · 지금 <b id="tCoin">${Shop.coins()}</b>개 (산 아이템 ${Shop.st.owned.filter(id => ITEM[id] && ITEM[id].price).length}개)</p>
+      <div class="row"><button id="btnGift1" class="btn btn-gold"><span class="ic">🎁</span>코인 +1 선물</button><button id="btnGift5" class="btn btn-gold"><span class="ic">🎁</span>코인 +5 선물</button></div></div>
     <div class="tsec"><h3>💾 데이터 관리</h3>
       <p class="note">저장된 기록: ${DB.mem.length}개 · 모은 종류 ${DB.speciesCount()} / 386 · 저장 방식: ${DB.db ? 'IndexedDB (브라우저)' : 'localStorage (브라우저)'}<br>※ 같은 브라우저·같은 기기에서만 기록이 유지돼요.</p>
       <div class="row"><button id="btnExport" class="btn btn-blue"><span class="ic">📤</span>기록 내보내기 (JSON)</button>
@@ -1849,17 +2025,19 @@ function renderTeacher(){
     S.words = ws.length ? ws : DEFAULT_WORDS.slice(); saveSettings(); $('#wordsTa').value = S.words.join('\n');
     Sfx.goal(); toast(`단어 ${S.words.length}개를 저장했어요`);
   };
+  const gift = n => { Shop.st.bonus = (Shop.st.bonus || 0) + n; Shop.save(); updateCounts(); $('#tCoin').textContent = Shop.coins(); Sfx.caught(); toast(`🎁 코인 ${n}개를 선물했어요!`, true); };
+  $('#btnGift1').onclick = () => gift(1); $('#btnGift5').onclick = () => gift(5);
   $('#btnDefWords').onclick = () => { $('#wordsTa').value = DEFAULT_WORDS.join('\n'); Sfx.click(); };
   $('#btnExport').onclick = () => {
-    const blob = new Blob([JSON.stringify({ exported: new Date().toISOString(), captures: DB.mem }, null, 1)], { type: 'application/json' });
+    const blob = new Blob([JSON.stringify({ exported: new Date().toISOString(), captures: DB.mem, shop: Shop.st }, null, 1)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); const d = new Date();
     a.download = `손글씨탐험대_기록_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.json`;
     document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
   $('#btnReset').onclick = async () => {
-    if (!await confirmBox({ title: '⚠️ 처음부터 다시 시작', msg: '잡은 포켓몬과 손글씨 기록이 모두 지워져요.\n(교사 설정과 단어 목록은 그대로 남아요)', ok: '네, 지울래요', danger: true })) return;
+    if (!await confirmBox({ title: '⚠️ 처음부터 다시 시작', msg: '잡은 포켓몬, 손글씨 기록, 상점 코인과 아이템이 모두 지워져요.\n(교사 설정과 단어 목록은 그대로 남아요)', ok: '네, 지울래요', danger: true })) return;
     if (!await confirmBox({ title: '정말 지울까요?', msg: '한 번 지우면 되돌릴 수 없어요.', ok: '🗑️ 모두 지우기', danger: true })) return;
-    await DB.clear(); Store.seen.clear(); LS.del(K_SEEN); LS.del(K_PROG);
+    await DB.clear(); Store.seen.clear(); LS.del(K_SEEN); LS.del(K_PROG); Shop.reset();
     World.resetAll(); updateCounts(); closeModal(true);
     if (G.mode === 'map') { setBusy(true); await fxFade(1, 300); World.enter(0, null); await fxFade(0, 300); setBusy(false); Music.play(MAPS[0].bgm); showBanner(0); }
     toast('모든 기록을 지웠어요. 새로운 모험을 시작해요!', true);
@@ -1877,6 +2055,91 @@ function confirmBox({ title, msg, ok = '확인', cancel = '취소', danger = fal
 }
 
 /* =================================================================
+   12-2. 탐험대 상점 (포켓몬 1마리 = 코인 1개)
+   ================================================================= */
+const SHOP_DEFAULT = () => ({ owned: [], equip: { hat: 'cap', outfit: 'basic', acc: 'acc_none', ride: 'ride_none' }, spent: 0, bonus: 0 });
+const Shop = {
+  st: Object.assign(SHOP_DEFAULT(), LS.get(K_SHOP, {})),
+  tab: 'hat', tryId: null, dirI: 0, fi: 0, timer: null,
+  save(){ LS.set(K_SHOP, this.st); },
+  coins(){ return Math.max(0, DB.mem.length + (this.st.bonus || 0) - (this.st.spent || 0)); },
+  owns(id){ return !ITEM[id].price || this.st.owned.includes(id); },
+  look(over){ return Object.assign({ hero: S.hero }, this.st.equip, over || {}); },
+  reset(){ this.st = SHOP_DEFAULT(); this.save(); buildHero(); World.drawPlayer(); },
+  open(){
+    if (G.mode === 'battle') return;
+    this.tryId = null; openModal('#modalShop'); this.render();
+    TTS.speak(`탐험대 상점이에요. 코인이 ${this.coins()}개 있어요. 포켓몬을 한 마리 잡을 때마다 코인을 하나 받아요.`);
+    clearInterval(this.timer);
+    this.timer = setInterval(() => {
+      if (G.modal !== '#modalShop') { clearInterval(this.timer); return; }
+      this.fi = (this.fi + 1) % 4; if (this.fi === 0 && Math.random() < 0.5) this.dirI = (this.dirI + 1) % 4;
+      this.drawPreview();
+    }, 260);
+  },
+  drawPreview(){
+    const c = $('#shopPreview'), x = c.getContext('2d'); x.clearRect(0, 0, c.width, c.height); x.imageSmoothingEnabled = false;
+    const it = this.tryId && ITEM[this.tryId], look = this.look(it ? { [it.cat]: it.id } : null);
+    const d = ['down', 'side', 'up', 'side'][this.dirI], flip = this.dirI === 3;
+    const ride = ITEM[look.ride] && ITEM[look.ride].rows ? ITEM[look.ride] : null;
+    const bob = ride ? (ride.float && this.fi % 2 ? -6 : 0) : (this.fi % 2 ? -6 : 0);
+    x.save(); if (flip) { x.translate(c.width, 0); x.scale(-1, 1); }
+    x.drawImage(heroCanvas(d, this.fi, look, 1), 20, 4 + bob, 120, 192); x.restore();
+  },
+  render(){
+    $('#shopCoins').textContent = `🪙 ${this.coins()}`;
+    $$('#shopTabs [data-cat]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === this.tab));
+    const grid = $('#shopGrid'); grid.innerHTML = '';
+    for (const it of SHOP_ITEMS.filter(i => i.cat === this.tab)) {
+      const own = this.owns(it.id), on = this.st.equip[it.cat] === it.id;
+      const card = document.createElement('div'); card.className = 'shop-card' + (on ? ' on' : '') + (this.tryId === it.id ? ' trying' : '');
+      card.setAttribute('role', 'button'); card.setAttribute('aria-label', it.name + ' 입어 보기');
+      const cv = heroCanvas(it.cat === 'ride' ? 'side' : 'down', 0, this.look({ [it.cat]: it.id }), 3); cv.className = 'sc-img'; card.appendChild(cv);
+      card.insertAdjacentHTML('beforeend', `<div class="sc-name">${esc(it.name)}</div><div class="sc-lock">${it.cat === 'ride' && it.speed ? `🚀 ${it.speed}배 빨라요` : own ? '내 아이템' : `🪙 코인 ${it.price}개`}</div>`);
+      const btn = document.createElement('button');
+      btn.className = 'btn btn-small ' + (on ? 'btn-gray' : own ? 'btn-green' : (this.coins() >= it.price ? 'btn-gold' : 'btn-gray'));
+      btn.innerHTML = on ? '✅ 착용 중' : own ? '👕 입기' : `🪙 ${it.price} 사기`;
+      btn.onclick = e => { e.stopPropagation(); this.act(it); };
+      card.onclick = () => { Sfx.click(); this.tryId = it.id; this.render(); TTS.speak(`${it.name}. ${own ? '' : `코인 ${it.price}개예요.`}`); };
+      card.appendChild(btn); grid.appendChild(card);
+    }
+    const t = this.tryId && ITEM[this.tryId];
+    $('#shopTryNote').textContent = t && this.st.equip[t.cat] !== t.id ? `👀 ${t.name} ${t.cat === 'ride' ? '타' : '입어'} 보기` : '😊 지금 내 모습';
+    this.drawPreview();
+  },
+  async act(it){
+    if (this.st.equip[it.cat] === it.id) { Sfx.click(); return; }
+    if (!this.owns(it.id)) {
+      const c = this.coins();
+      if (c < it.price) { Sfx.bump(); toast(`코인이 ${it.price - c}개 더 필요해요. 포켓몬을 더 잡아 봐요!`, true); return; }
+      if (!await confirmBox({ title: `🛍️ ${it.name}`, msg: `코인 ${it.price}개로 살까요?\n(사고 나면 코인 ${c - it.price}개가 남아요)`, ok: '네, 살래요!', cancel: '아니요' })) return;
+      this.st.owned.push(it.id); this.st.spent = (this.st.spent || 0) + it.price;
+      Sfx.caught(); setTimeout(() => Sfx.sparkle(), 300); toast(`${josa(it.name, '을', '를')} 샀어요! 🎉`, true);
+    } else { Sfx.open(); TTS.speak(`${it.name}${hasBatchim(it.name) ? '으로' : '로'} 바꿨어요!`); }
+    this.st.equip[it.cat] = it.id; this.tryId = null; this.save();
+    buildHero(); World.drawPlayer(); updateCounts(); this.render();
+  },
+};
+
+/** 글씨 색깔 (무지개는 획마다 색이 바뀜) */
+const INK_COLORS = [['navy', '#23308a', '파랑'], ['black', '#1a1a24', '검정'], ['red', '#e0303a', '빨강'], ['green', '#1f9a4a', '초록'],
+  ['purple', '#8a3ad0', '보라'], ['orange', '#f07a1a', '주황'], ['pink', '#f050a0', '분홍'], ['rainbow', null, '무지개']];
+function inkColor(si, pi){
+  if (S.ink === 'rainbow') return `hsl(${(si * 55 + pi * 4) % 360},85%,48%)`;
+  return (INK_COLORS.find(c => c[0] === S.ink) || INK_COLORS[0])[1];
+}
+function renderInkPicker(){
+  const row = $('#inkSwatches'); row.innerHTML = '';
+  for (const [k, c, n] of INK_COLORS) {
+    const b = document.createElement('button'); b.className = 'ink-sw'; b.setAttribute('aria-label', n + ' 글씨'); b.setAttribute('aria-pressed', S.ink === k);
+    b.style.background = c || 'conic-gradient(#e8303a,#f08a1a,#e8c020,#2aa84a,#2a6ae0,#8a3ad0,#e8303a)';
+    b.onclick = () => { AE.init(); S.ink = k; saveSettings(); renderInkPicker(); Sfx.click(); TTS.speak(`${n} 글씨로 쓸게요`); };
+    row.appendChild(b);
+  }
+  const sm = $('#inkSample'); sm.className = S.ink === 'rainbow' ? 'rainbow' : ''; sm.style.color = S.ink === 'rainbow' ? '' : inkColor(0, 0);
+}
+
+/* =================================================================
    13. 설정 적용 & 상단 메뉴 & 부팅
    ================================================================= */
 function saveSettings(){ LS.set(K_SET, S); applySettings(); }
@@ -1891,6 +2154,7 @@ function applySettings(){
 function updateCounts(){
   const n = DB.speciesCount();
   $('#dexCount').textContent = `📖 ${n} / 386`;
+  $('#coinCount').textContent = `🪙 ${Shop.coins()}`;
   $('#titleNote').textContent = DB.mem.length ? `지금까지 ${n}종류의 포켓몬을 모았어요! ⭐` : '🔊 버튼을 누르면 음악과 목소리가 나와요';
 }
 
@@ -1905,6 +2169,10 @@ async function startGame(){
 
 function bindUI(){
   $('#btnStart').onclick = startGame;
+  const openShop = () => { AE.init(); if (G.busy || G.mode === 'battle') return; Sfx.open(); Shop.open(); };
+  $('#btnShop').onclick = openShop; $('#btnTitleShop').onclick = openShop;
+  $('#shopTabs').onclick = e => { const b = e.target.closest('[data-cat]'); if (!b) return; Sfx.click(); Shop.tab = b.dataset.cat; Shop.tryId = null; Shop.render(); TTS.speak(b.textContent); };
+  $('#shopUndoTry').onclick = () => { Sfx.click(); Shop.tryId = null; Shop.render(); };
   $('#btnTitleHelp').onclick = () => { AE.init(); Sfx.open(); renderHelp(); openModal('#modalHelp'); TTS.speak('도움 설정이에요. 읽어주기와 소리, 화면을 바꿀 수 있어요.'); };
   $('#btnHelp').onclick = () => { AE.init(); Sfx.open(); renderHelp(); openModal('#modalHelp'); TTS.speak('도움 설정이에요. 읽어주기와 소리, 화면을 바꿀 수 있어요.'); };
   $('#btnDex').onclick = () => { AE.init(); if (G.busy || G.mode === 'battle') return; Sfx.open(); Dex.open(); };
@@ -1949,8 +2217,8 @@ async function boot(){
   fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe($('#frame')); addEventListener('resize', fit);
   applySettings(); TTS.init();
   $('#logoBall').src = BALL_URL; $$('.title-balls img').forEach(i => i.src = BALL_URL);
-  World.init(); buildHero(); Battle.init(); bindUI();
-  await DB.open(); await DB.loadAll(); updateCounts();
+  World.init(); buildHero(); Battle.init(); bindUI(); renderInkPicker();
+  await DB.open(); await DB.loadAll(); updateCounts(); buildHero();
   const prog = LS.get(K_PROG, { map: 0 }); G.mapIdx = clamp(prog.map | 0, 0, MAPS.length - 1);
   World.enter(G.mapIdx, null);
   Music.play('title'); // 첫 터치 후 재생
